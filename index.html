@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inspector Gadget's Crazy Maze - Remake</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: #222;
+        color: white;
+        font-family: sans-serif;
+      }
+      #ui-container {
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+      }
+      button {
+        padding: 8px 16px;
+        cursor: pointer;
+        background-color: #444;
+        color: white;
+        border: 1px solid #666;
+        border-radius: 4px;
+      }
+      button:hover {
+        background-color: #555;
+      }
+      button.active {
+        background-color: #4CAF50;
+        border-color: #4CAF50;
+      }
+      #game-container {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+      }
+      #phaser-game {
+        border: 2px solid #555;
+      }
+      #builder-panel {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        background-color: #333;
+        padding: 10px;
+        border: 2px solid #555;
+        width: 150px;
+      }
+      .palette-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 5px;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .palette-item:hover {
+        background-color: #444;
+      }
+      .palette-item.selected {
+        border-color: #4CAF50;
+        background-color: #444;
+      }
+      .palette-item img {
+        width: 32px;
+        height: 32px;
+        image-rendering: pixelated;
+      }
+      #status-message {
+        margin-top: 10px;
+        font-weight: bold;
+        color: #ffcc00;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Maze Maker & Player</h1>
+    <div id="ui-container">
+      <button id="btn-play" class="active">Play Mode</button>
+      <button id="btn-build">Build Mode</button>
+      <button id="btn-simulate" style="display:none;">Simulate</button>
+      <button id="btn-save" style="display:none;">Save Map</button>
+      <button id="btn-load" style="display:none;">Load Map</button>
+    </div>
+    <div id="status-message"></div>
+    <div id="game-container">
+      <div id="phaser-game"></div>
+      <div id="builder-panel">
+        <h3>Palette</h3>
+        <!-- Palette items will be generated here -->
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
